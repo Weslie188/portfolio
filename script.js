@@ -140,7 +140,7 @@ $$('[data-key]').forEach(b => b.addEventListener('click', () => press(b.dataset.
 $('[data-sound]').addEventListener('click', toggleSound);
 
 /* ---------- decoration ---------- */
-$$('.bars li, .mail li').forEach(li => li.style.setProperty('--i', [...li.parentElement.children].indexOf(li)));
+$$('.list li, .mail li').forEach(li => li.style.setProperty('--i', [...li.parentElement.children].indexOf(li)));
 const rnd = (a, b) => a + Math.random() * (b - a);
 function scatter(sel, n, css) {
   $$(sel).forEach(box => { for (let i = 0; i < n; i++) box.append(Object.assign(document.createElement('i'), { style: css(i) })); });
