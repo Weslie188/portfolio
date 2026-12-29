@@ -11,244 +11,155 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230a35d6' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23fff' d='M2 20 30 5l-6 21z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@1,75..125,600..900&family=Philosopher:ital,wght@1,700&family=Poppins:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@1,75..125,600..900&family=Philosopher:ital,wght@1,700&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
 <link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<!-- Layout, motion and base code by Aiosssss (github.com/Aiosssss/porto-persona3), used with the author's permission. -->
 
-<!-- Original character art. Each screen recolours it through CSS variables. -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="hero" viewBox="0 0 800 960" overflow="visible">
-    <!-- hair behind the head -->
-    <path fill="var(--hair-b)" d="M400 58C268 52 200 150 206 275L168 338L214 322L186 436L244 392L240 492L300 420L520 420L566 498L574 398L630 442L600 328L648 344L604 262C606 130 526 62 400 58Z"/>
-    <!-- neck -->
-    <path fill="var(--skin)" d="M352 420L346 590L418 690L488 590L476 410Z"/>
-    <path fill="var(--shade)" d="M352 440C380 480 420 500 476 440L484 585L455 610C452 550 420 520 350 505Z"/>
-    <!-- coat -->
-    <path fill="var(--coat)" d="M340 556C270 584 175 602 108 662C58 722 28 830 8 1000L800 1000C782 830 748 722 694 656C622 600 552 582 488 556L418 700Z"/>
-    <path fill="var(--coat-s)" d="M108 662C150 690 178 770 182 1000L60 1000C62 860 74 740 108 662ZM694 656C640 700 622 790 626 1000L520 1000C530 860 560 730 600 610C636 622 668 636 694 656Z"/>
-    <path fill="var(--shirt)" d="M372 610L418 690L466 608L486 760L470 1000L372 1000L352 760Z"/>
-    <path fill="var(--tie)" d="M400 672L438 672L446 700L432 724L456 1000L386 1000L406 724L392 700Z"/>
-    <path fill="var(--collar)" d="M346 520L292 612L372 742L418 684C384 640 362 590 346 520ZM486 514L552 604L468 742L418 684C452 640 474 590 486 514Z"/>
-    <g fill="none" stroke="var(--line)" stroke-width="4" stroke-linejoin="round">
-      <path d="M346 520L292 612L372 742L418 684L468 742L552 604L486 514"/>
-      <path d="M372 742L356 1000M468 742L486 1000M178 640C214 730 214 860 206 1000M646 636C606 740 602 860 612 1000"/>
-      <path d="M230 800L318 780L322 806L236 828Z"/>
-    </g>
-    <!-- face -->
-    <path fill="var(--skin)" stroke="var(--line)" stroke-width="3" d="M292 236L290 345C294 402 332 446 390 486C402 494 414 492 426 482C480 446 518 402 526 340L532 236Z"/>
-    <path fill="var(--shade)" d="M290 236L532 236L526 340C524 356 520 370 514 383C508 340 500 318 486 300L462 330L440 296L394 334L372 290L340 336L322 296L292 330Z"/>
-    <path fill="var(--shade)" d="M426 482C480 446 512 408 522 362C500 402 462 440 414 462Z"/>
-    <!-- eyes -->
-    <g>
-      <path fill="#fff" d="M314 362C326 342 362 340 376 364C366 384 328 386 314 362Z"/>
-      <ellipse cx="347" cy="362" rx="14" ry="19" fill="var(--eye)"/>
-      <ellipse cx="347" cy="364" rx="6" ry="10" fill="var(--line)"/>
-      <circle cx="342" cy="354" r="4" fill="#fff"/>
-      <path fill="var(--line)" d="M306 366C318 334 364 330 382 366C362 346 328 346 306 366ZM326 388C340 394 356 393 366 386C356 398 338 400 326 388Z"/>
-      <path fill="#fff" d="M438 364C452 340 488 342 500 362C486 386 448 384 438 364Z"/>
-      <ellipse cx="468" cy="362" rx="14" ry="19" fill="var(--eye)"/>
-      <ellipse cx="468" cy="364" rx="6" ry="10" fill="var(--line)"/>
-      <circle cx="463" cy="354" r="4" fill="#fff"/>
-      <path fill="var(--line)" d="M432 366C450 330 496 334 508 366C486 346 452 346 432 366ZM448 386C458 393 474 394 488 388C476 400 458 398 448 386Z"/>
-    </g>
-    <path fill="none" stroke="var(--line)" stroke-width="4" stroke-linecap="round" d="M402 398L394 416L404 420M378 446C392 451 412 450 426 443M392 461L408 460"/>
-    <!-- glasses -->
-    <g fill="var(--lens)" stroke="var(--line)" stroke-width="5" stroke-linejoin="round">
-      <path d="M300 338L386 338L380 398L316 400Z"/><path d="M426 338L514 336L500 398L434 398Z"/>
-      <path fill="none" d="M386 350C398 342 414 342 426 350"/>
-    </g>
-    <path fill="#fff" opacity=".55" d="M312 344L330 344L322 394L318 394ZM440 344L462 344L446 392L438 392Z"/>
-    <!-- fringe -->
-    <path fill="var(--hair)" d="M400 48C256 42 188 160 204 300L234 258L224 396L270 306L286 392L312 272L334 346L366 252L392 350L432 244L462 338L488 256L510 366L530 280L548 400L570 300L602 376L606 270C612 138 534 52 400 48Z"/>
-    <path fill="var(--hair)" d="M372 60L322 4L424 56ZM456 62L528 14L520 96ZM268 104L190 86L236 168ZM568 126L646 118L596 196Z"/>
-    <path fill="var(--hair-h)" d="M318 104C268 134 244 180 242 230C262 184 288 150 330 128ZM352 96C322 134 306 176 304 216C326 172 348 140 380 116ZM470 98C512 126 536 168 540 224C520 178 494 146 456 124ZM540 126C572 160 584 198 582 240C574 204 556 176 530 152Z"/>
-    <!-- headphones and cable -->
-    <path fill="none" stroke="var(--phone)" stroke-width="20" d="M214 330C176 40 640 30 598 330"/>
-    <path fill="none" stroke="var(--line)" stroke-width="3" d="M204 330C164 28 652 18 608 330M226 330C190 56 626 46 586 330"/>
-    <g stroke="var(--line)" stroke-width="4">
-      <rect x="180" y="300" width="52" height="112" rx="25" fill="var(--phone)"/>
-      <rect x="578" y="300" width="56" height="112" rx="27" fill="var(--phone)"/>
-      <ellipse class="ring" cx="612" cy="356" rx="20" ry="38" fill="var(--accent)"/>
-      <ellipse cx="612" cy="356" rx="9" ry="19" fill="var(--phone)"/>
-    </g>
-    <path fill="none" stroke="var(--cord)" stroke-width="7" stroke-linecap="round" d="M608 410C640 520 560 560 590 640C620 720 700 690 676 620C654 560 560 650 540 760C528 830 570 900 560 1000M206 410C190 500 260 540 250 620C240 690 300 720 330 800"/>
-  </symbol>
-
-  <!-- Cel-shaded water: thresholded noise -->
-  <filter id="water" x="0" y="0" width="100%" height="100%">
-    <feTurbulence type="fractalNoise" baseFrequency=".006 .028" numOctaves="2" seed="8"/>
-    <feColorMatrix values="0 0 0 0 .36  0 0 0 0 .95  0 0 0 0 1  26 0 0 0 -14.6"/>
-  </filter>
-</svg>
-
-<div id="loader" role="status">
-  <p>NOW LOADING<i>.</i><i>.</i><i>.</i></p>
-  <div><span class="track"><b></b></span><output>0%</output></div>
+<div id="loading-screen" class="p3r-loading-screen" role="progressbar" aria-label="Loading" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+  <div class="loading-hud-bottom">
+    <p class="loading-title">NOW LOADING<span class="loading-dots"><span>.</span><span>.</span><span>.</span></span></p>
+    <div class="loading-bar-wrap"><div class="loading-track"><div id="loading-bar" class="loading-fill"></div></div><div id="loading-percent" class="loading-percent">0%</div></div>
+  </div>
 </div>
 
-<main>
-  <!-- ================= HOME ================= -->
-  <section class="screen home" id="home" aria-label="Main menu">
-    <div class="water"></div><div class="bubbles"></div>
-    <svg class="cliff" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 0H42C40 26 34 38 26 52C18 66 12 82 11 100H0Z"/></svg>
-    <svg class="hero" aria-hidden="true"><use href="#hero"/></svg>
-    <h1>WESLIE AUSTIN<small>Data Scientist</small></h1>
-    <nav class="menu" aria-label="Sections">
-      <a href="#project" data-t="PROJECT">PROJECT</a>
-      <a href="#skills" data-t="SKILLS">SKILLS</a>
-      <a href="#about" data-t="ABOUT">ABOUT</a>
-      <a href="#contact" data-t="CONTACT">CONTACT</a>
-    </nav>
-    <footer class="keys"><button data-key="Enter"><kbd>ENTER</kbd>Confirm</button><button data-sound aria-pressed="true"><kbd>M</kbd>Sound <span>on</span></button></footer>
-  </section>
+<!-- Cel-shaded water: thresholded noise -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="water" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".006 .028" numOctaves="2" seed="8"/><feColorMatrix values="0 0 0 0 .36  0 0 0 0 .95  0 0 0 0 1  26 0 0 0 -14.6"/></filter></svg>
 
-  <!-- ================= PROJECT ================= -->
-  <section class="screen project" id="project" aria-label="Project">
-    <div class="facet"></div><div class="water"></div>
-    <svg class="hero" aria-hidden="true"><use href="#hero"/></svg>
-    <header class="banner"><p>Weslie Austin</p><h2>PROJECT</h2></header>
-    <ol class="projects">
-      <li>
-        <button><b>I</b><span>Hate Speech Detection<small>Hybrid IndoBERT-GAT, undergraduate thesis</small></span></button>
-        <article>
-          <h3>Hate Speech Detection</h3><p class="meta">Thesis, 2026</p>
-          <p>A hybrid IndoBERT-GAT model (macro-F1 0.79) and a FastAPI web app that analyzes whole X conversations and streams live progress to the browser. Paper accepted in INTI Nusa Mandiri Journal (Sinta 3).</p>
-          <ul><li>Python</li><li>IndoBERT</li><li>GAT</li><li>FastAPI</li></ul>
-        </article>
-      </li>
-      <li>
-        <button><b>II</b><span>Choir Voice Classification<small>Soprano, alto, tenor, or bass from audio</small></span></button>
-        <article>
-          <h3>Choir Voice Classification</h3><p class="meta">2026</p>
-          <p>Classifies singers as soprano, alto, tenor, or bass from 157 recordings, using audio cleaning, segmentation, MFCC features, and a CRNN with attention.</p>
-          <ul><li>Python</li><li>TensorFlow</li><li>MFCC</li></ul>
-        </article>
-      </li>
-      <li>
-        <button><b>III</b><span>Air Pollution Forecasting<small>Jakarta air quality index, Arkavidia ITB</small></span></button>
-        <article>
-          <h3>Air Pollution Forecasting</h3><p class="meta">Arkavidia ITB, 2026</p>
-          <p>An LSTM model that forecasts Jakarta's air quality index (ISPU) from air quality, weather, and environmental time-series data, to support early pollution warnings.</p>
-          <ul><li>Python</li><li>TensorFlow</li><li>LSTM</li></ul>
-          <!-- Link is private. Set Drive sharing to "Anyone with the link", then uncomment: <a target="_blank" rel="noopener" href="https://docs.google.com/document/d/1OOIn3W6yFFleydEc5wyg65gF7HyyCaWLZmSVzhIr3q4/preview">Open document</a> -->
-        </article>
-      </li>
-      <li>
-        <button><b>IV</b><span>Ulas.in<small>Restaurant review insights for small businesses</small></span></button>
-        <article>
-          <h3>Ulas.in</h3><p class="meta">2025</p>
-          <p>Analyzes restaurant reviews with IndoBERT and Grok LLM, summarizes what customers like and complain about, and recommends what to fix, so small business owners can improve their service.</p>
-          <ul><li>Python</li><li>IndoBERT</li><li>Grok LLM</li></ul>
-          <!-- Link is private. Set Drive sharing to "Anyone with the link", then uncomment: <a target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1U9LVBCXPBzlvEtl9Bn8YKbm-mHlmOTTb">Open files</a> -->
-        </article>
-      </li>
-      <li>
-        <button><b>V</b><span>Churn Prediction<small>Stacked XGBoost and LightGBM for telecom</small></span></button>
-        <article>
-          <h3>Churn Prediction</h3><p class="meta">2024</p>
-          <p>A telecom churn model that stacks XGBoost and LightGBM, with EDA, feature engineering, and SMOTE to handle class imbalance. Reached a ROC-AUC above 0.94.</p>
-          <ul><li>Python</li><li>XGBoost</li><li>LightGBM</li><li>CatBoost</li><li>SMOTE</li></ul>
-          <a target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1wZHGMQEtQH_ztqvxiEUSeblt1jlnubVe">Open files</a>
-        </article>
-      </li>
-    </ol>
-    <footer class="keys"><button data-key="Enter"><kbd>ENTER</kbd>Open</button><button data-key="Escape"><kbd>ESC</kbd>Close</button></footer>
-  </section>
-
-  <!-- ================= SKILLS ================= -->
-  <section class="screen skills" id="skills" aria-label="Skills">
-    <svg class="hero" aria-hidden="true"><use href="#hero"/></svg><div class="shards"></div>
-    <header class="banner"><p>Weslie Austin</p><h2>SKILLS</h2></header>
-    <div class="tabs" role="tablist">
-      <button role="tab"><b>01</b>ML &amp; AI</button><button role="tab"><b>02</b>BACKEND</button><button role="tab"><b>03</b>DATA &amp; VIZ</button><button role="tab"><b>04</b>LANGUAGES</button>
-    </div>
-    <div class="panel" role="tabpanel"><h3>MACHINE LEARNING &amp; AI</h3>
-      <ul class="list">
-        <li><span>Tabular</span>XGBoost · LightGBM · CatBoost</li>
-        <li><span>NLP</span>IndoBERT · LLM</li>
-        <li><span>Deep learning</span>TensorFlow · LSTM</li>
-        <li><span>Vision</span>CLIP · MediaPipe · OpenCV</li>
-        <li><span>Audio</span>librosa · MFCC</li>
-        <li><span>Analysis</span>A/B Testing · K-Means</li>
-      </ul></div>
-    <div class="panel" role="tabpanel"><h3>LANGUAGES &amp; BACKEND</h3>
-      <ul class="list">
-        <li><span>Language</span>Python</li>
-        <li><span>Data</span>Pandas · NumPy · Scikit-learn</li>
-        <li><span>Database</span>PostgreSQL · BigQuery</li>
-        <li><span>API</span>REST API · FastAPI</li>
-      </ul></div>
-    <div class="panel" role="tabpanel"><h3>VISUALIZATION &amp; DATA COLLECTION</h3>
-      <ul class="list">
-        <li><span>Dashboards</span>Metabase · Tableau</li>
-        <li><span>Charts</span>Matplotlib · Seaborn</li>
-        <li><span>Web scraping</span>Selenium · BeautifulSoup</li>
-      </ul></div>
-    <div class="panel" role="tabpanel"><h3>LANGUAGE PROFICIENCY</h3>
-      <ul class="list">
-        <li><span>Bahasa Indonesia</span>Native</li>
-        <li><span>English</span>Professional working proficiency</li>
-      </ul></div>
-    <footer class="keys"><button data-key="ArrowLeft"><kbd>←</kbd>Prev</button><button data-key="ArrowRight"><kbd>→</kbd>Next</button><button data-key="Escape"><kbd>ESC</kbd>Close</button></footer>
-  </section>
-
-  <!-- ================= ABOUT ================= -->
-  <section class="screen about" id="about" aria-label="About">
-    <div class="moon"></div>
-    <svg class="hero" aria-hidden="true"><use href="#hero"/></svg><div class="shards"></div>
-    <header class="banner"><p>Weslie Austin</p><h2>ABOUT</h2></header>
-    <div class="tabs" role="tablist">
-      <button role="tab"><b>01</b>PROFILE</button><button role="tab"><b>02</b>EXPERIENCE</button><button role="tab"><b>03</b>EDUCATION</button>
-    </div>
-    <div class="panel card" role="tabpanel" tabindex="0">
-      <div class="id"><svg viewBox="150 0 500 500" aria-hidden="true"><use href="#hero" width="800" height="960"/></svg><div><h3>WESLIE AUSTIN</h3><p>Data Scientist, Tangerang, Indonesia</p></div></div>
-      <p>Hi! I am <strong>Weslie Austin</strong>, a final-year Data Science student at <strong>Universitas Bunda Mulia</strong> and a former Data Scientist Intern at <strong>Bareksa</strong>.</p>
-      <p>I build AI prototypes for video, audio, and text, including deepfake detection, voice classification, and a FastAPI web app that streams live progress to the browser.</p>
-      <p class="note">Thesis paper accepted in INTI Nusa Mandiri Journal (Sinta 3).</p>
-    </div>
-    <div class="panel card" role="tabpanel" tabindex="0">
-      <h3>PT Bareksa Marketplace Indonesia</h3><p class="meta">Data Scientist Intern, Jun 2026 – Dec 2026</p>
-      <ul>
-        <li>Built a mutual fund propensity model that, in an A/B test, brought 3x as many conversions as RFM targeting.</li>
-        <li>Built a product recommendation model on 8.5M transactions that caught 96% of top-up purchases in its top 5.</li>
-        <li>Prototyped KYC deepfake detection with liveness checks, a CLIP-based detector, and face-identity consistency.</li>
-        <li>Led BARBIE, Marketing's social listening project across five platforms.</li>
-        <li>Built Metabase dashboards on BigQuery, cutting the investment team's manual checks by about 40%.</li>
-      </ul>
-      <h3>Bluestock Fintech</h3><p class="meta">Data Analyst Intern, remote, Jul 2026 – Aug 2026</p>
-      <ul><li>Analyzed stock market and financial data for an investing platform with 500K+ active users.</li></ul>
-      <h3>Himpunan Mahasiswa Data Sains</h3><p class="meta">Research &amp; Development, Oct 2024 – Aug 2025</p>
-      <ul><li>Organized 2 data science seminars and worked with lecturers on 3 research projects.</li></ul>
-    </div>
-    <div class="panel card" role="tabpanel" tabindex="0">
-      <h3>Universitas Bunda Mulia</h3><p class="meta">Bachelor of Data Science, GPA 3.69/4.00, Aug 2023 – Present</p>
-      <ul><li>Taught data science and ML basics at two high schools. Pre/post tests showed up to 33% higher knowledge.</li></ul>
-      <h3>SMA Bethel Dadap</h3><p class="meta">Science Track (IPA), Jul 2020 – Jun 2023</p>
-      <h3>Certification</h3><p class="meta">CertNexus DSBIZ™, 2026</p>
-      <p><a target="_blank" rel="noopener" href="https://certifications.certnexus.com/f704565b-86ff-419e-af94-fd86fd5fba1e#acc.HEmFfoAe">View credential</a></p>
-    </div>
-    <footer class="keys"><button data-key="ArrowLeft"><kbd>←</kbd>Prev</button><button data-key="ArrowRight"><kbd>→</kbd>Next</button><button data-key="Escape"><kbd>ESC</kbd>Close</button></footer>
-  </section>
-
-  <!-- ================= CONTACT ================= -->
-  <section class="screen contact" id="contact" aria-label="Contact">
-    <div class="dots"></div><p class="mega" aria-hidden="true">WESLIE<br>AUSTIN</p>
-    <svg class="hero" aria-hidden="true"><use href="#hero"/></svg>
-    <div class="mail">
-      <h2>MAIL</h2>
-      <ul>
-        <li><a href="mailto:weslieaustin188@gmail.com"><b>@</b><span><small>Gmail</small>weslieaustin188@gmail.com</span></a></li>
-        <li><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/weslieaustin"><b>in</b><span><small>LinkedIn</small>linkedin.com/in/weslieaustin</span></a></li>
-        <li><a target="_blank" rel="noopener" href="https://github.com/Weslie188"><b>&lt;/&gt;</b><span><small>GitHub</small>github.com/Weslie188</span></a></li>
-        <li class="none">No Message</li>
-        <li class="none">No Message</li>
-      </ul>
-    </div>
-    <footer class="keys"><button data-key="Enter"><kbd>ENTER</kbd>Open</button><button data-key="Escape"><kbd>ESC</kbd>Close</button></footer>
-  </section>
+<main class="p3r-main" id="menu">
+  <div class="scene scene-sea" aria-hidden="true">
+    <i class="water"></i><i class="cliff"></i><i class="bubbles"></i>
+    <video data-src="assets/bg-loop.mp4" loop muted playsinline preload="none"></video><video data-src="assets/bg-intro.mp4" muted playsinline preload="none"></video>
+  </div>
+  <div class="p3r-global-vignette" aria-hidden="true"></div>
+  <div id="side-number" class="side-number" aria-hidden="true">01</div>
+  <div class="menu-profile-header"><h1 class="profile-name-text">WESLIE AUSTIN</h1><div class="profile-accent-line"></div></div>
+  <nav class="menu-column" aria-label="Main menu"><div id="options-list" class="options-list"></div></nav>
+  <div class="hud-controls"><div class="buttons-row"><div class="control-item"><span class="control-key">ENTER</span><span class="control-text">Confirm</span></div></div></div>
 </main>
+
+<!-- ================= PROJECT ================= -->
+<section id="project-page" class="p3r-slink-screen" aria-label="Project">
+  <div class="scene scene-fall" aria-hidden="true"><i class="facet"></i><i class="water"></i><i class="glass"></i><video data-src="assets/skills-bg.mp4" loop muted playsinline preload="none"></video></div>
+  <div class="slink-viewport">
+    <div class="slink-left-column">
+        <p class="slink-profile-header slink-profile-name">WESLIE AUSTIN</p>
+        <div class="p3r-geometric-header">
+          <div class="p3r-shard-back-band" aria-hidden="true"></div>
+          <div class="p3r-header-slash-main" aria-hidden="true"></div>
+          <h2 class="p3r-banner-title">PROJECT</h2>
+        </div>
+        <ul id="slink-cards-container" class="slink-cards-container"></ul>
+    </div>
+    <div class="slink-bottom-hud"><div class="buttons-row">
+        <button id="slink-confirm-btn" class="control-item slink-hud-btn" type="button"><span class="control-key">ENTER</span><span class="control-text">Open files</span></button><button data-back class="control-item slink-hud-btn" type="button"><span class="control-key">ESC</span><span class="control-text">Back</span></button>
+      </div></div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills-page" class="p3r-slink-screen p3r-skill-screen" aria-label="Skills">
+  <div class="scene scene-mono" aria-hidden="true"><i class="rays"></i><i class="shards"></i><video data-src="assets/makoto-wallpaper.mp4" loop muted playsinline preload="none"></video></div>
+  <div class="slink-viewport">
+    <div class="slink-left-column p3r-skill-left-column">
+        <p class="slink-profile-header slink-profile-name">WESLIE AUSTIN</p>
+        <div class="p3r-geometric-header">
+          <div class="p3r-shard-back-band" aria-hidden="true"></div>
+          <div class="p3r-header-slash-main" aria-hidden="true"></div>
+          <h2 class="p3r-banner-title">SKILLS</h2>
+        </div>
+        <div class="p3r-skill-tabs" role="tablist" aria-label="Skill categories"></div>
+        <div id="skills-panel" class="p3r-skills-container" role="tabpanel"></div>
+    </div>
+    <div class="slink-bottom-hud"><div class="buttons-row">
+        <button data-step="-1" class="control-item slink-hud-btn" type="button"><span class="control-key">←</span><span class="control-text">Prev</span></button><button data-step="1" class="control-item slink-hud-btn" type="button"><span class="control-key">→</span><span class="control-text">Next</span></button><button data-back class="control-item slink-hud-btn" type="button"><span class="control-key">ESC</span><span class="control-text">Close</span></button>
+      </div></div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about-page" class="p3r-slink-screen p3r-about-screen" aria-label="About">
+  <div class="scene scene-day" aria-hidden="true"><i class="moon"></i><i class="shards"></i><video data-src="assets/about-bg.mp4" loop muted playsinline preload="none"></video></div>
+  <div class="slink-viewport">
+    <div class="slink-left-column p3r-about-left-column">
+        <p class="slink-profile-header slink-profile-name">WESLIE AUSTIN</p>
+        <div class="p3r-geometric-header">
+          <div class="p3r-shard-back-band" aria-hidden="true"></div>
+          <div class="p3r-header-slash-main" aria-hidden="true"></div>
+          <h2 class="p3r-banner-title">ABOUT</h2>
+        </div>
+        <div class="p3r-skill-tabs" role="tablist" aria-label="About sections"></div>
+        <div class="p3r-about-card" role="tabpanel" tabindex="0">
+          <div class="p3r-about-top-row">
+            <div class="p3r-photo-box"><b aria-hidden="true">WA</b><!-- Your photo: save it as assets/foto.jpg, then uncomment: <img src="assets/foto.jpg" alt="Weslie Austin"> --></div>
+            <div class="p3r-about-identity"><h3 class="p3r-about-name">WESLIE AUSTIN</h3><p class="p3r-about-title">Data Scientist, Tangerang, Indonesia</p></div>
+          </div>
+          <div class="p3r-about-bio">
+            <p class="p3r-about-p">Hi! I am <strong>Weslie Austin</strong>, a final-year Data Science student at <strong>Universitas Bunda Mulia</strong> and a former Data Scientist Intern at <strong>Bareksa</strong>.</p>
+            <p class="p3r-about-p">I build AI prototypes for video, audio, and text, including deepfake detection, voice classification, and a FastAPI web app that streams live progress to the browser.</p>
+          </div>
+          <div class="p3r-about-quote"><p class="p3r-quote-text">Thesis paper accepted in INTI Nusa Mandiri Journal (Sinta 3).</p></div>
+        </div>
+        <div class="p3r-about-card about-list" role="tabpanel" tabindex="0" hidden>
+            <h3>PT Bareksa Marketplace Indonesia</h3><p class="meta">Data Scientist Intern, Jun 2026 – Dec 2026</p>
+            <ul>
+              <li>Built a mutual fund propensity model that, in an A/B test, brought 3x as many conversions as RFM targeting.</li>
+              <li>Built a product recommendation model on 8.5M transactions that caught 96% of top-up purchases in its top 5.</li>
+              <li>Prototyped KYC deepfake detection with liveness checks, a CLIP-based detector, and face-identity consistency.</li>
+              <li>Led BARBIE, Marketing's social listening project across five platforms.</li>
+              <li>Built Metabase dashboards on BigQuery, cutting the investment team's manual checks by about 40%.</li>
+            </ul>
+            <h3>Bluestock Fintech</h3><p class="meta">Data Analyst Intern, remote, Jul 2026 – Aug 2026</p>
+            <ul><li>Analyzed stock market and financial data for an investing platform with 500K+ active users.</li></ul>
+            <h3>Himpunan Mahasiswa Data Sains</h3><p class="meta">Research &amp; Development, Oct 2024 – Aug 2025</p>
+            <ul><li>Organized 2 data science seminars and worked with lecturers on 3 research projects.</li></ul>
+        </div>
+        <div class="p3r-about-card about-list" role="tabpanel" tabindex="0" hidden>
+            <h3>Universitas Bunda Mulia</h3><p class="meta">Bachelor of Data Science, GPA 3.69/4.00, Aug 2023 – Present</p>
+            <ul><li>Taught data science and ML basics at two high schools. Pre/post tests showed up to 33% higher knowledge.</li></ul>
+            <h3>SMA Bethel Dadap</h3><p class="meta">Science Track (IPA), Jul 2020 – Jun 2023</p>
+            <h3>Certification</h3><p class="meta">CertNexus DSBIZ™, 2026</p>
+            <p><a target="_blank" rel="noopener" href="https://certifications.certnexus.com/f704565b-86ff-419e-af94-fd86fd5fba1e#acc.HEmFfoAe">View credential</a></p>
+        </div>
+    </div>
+    <div class="slink-bottom-hud"><div class="buttons-row">
+        <button data-step="-1" class="control-item slink-hud-btn" type="button"><span class="control-key">←</span><span class="control-text">Prev</span></button><button data-step="1" class="control-item slink-hud-btn" type="button"><span class="control-key">→</span><span class="control-text">Next</span></button><button data-back class="control-item slink-hud-btn" type="button"><span class="control-key">ESC</span><span class="control-text">Close</span></button>
+      </div></div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact-page" class="p3r-slink-screen p3r-contact-screen" aria-label="Contact">
+  <div class="scene scene-night" aria-hidden="true"><i class="dots"></i><b class="mega">WESLIE<br>AUSTIN</b><i class="shards"></i><video data-src="assets/contact-bg.mp4" loop muted playsinline preload="none"></video></div>
+  <div class="slink-viewport p3r-contact-viewport">
+    <div class="p3r-mail-phone-wrap">
+      <svg class="p3r-mail-chassis-svg" viewBox="0 0 880 860" preserveAspectRatio="none" aria-hidden="true"><path d="M10 28L875 56V836L10 858Z" fill="#070a12"/><path d="M22 50L832 96L828 806L18 838Z" fill="none" stroke="#fff" stroke-width="4.5" stroke-linejoin="round"/></svg>
+      <div class="p3r-mail-phone-card">
+        <div class="p3r-mail-header-row"><h2 class="p3r-mail-watermark">MAIL</h2></div>
+        <div class="p3r-mail-list-container">
+          <a class="p3r-mail-row" href="mailto:weslieaustin188@gmail.com">
+            <span class="p3r-mail-icon-block p3r-mail-gmail" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
+            <span class="p3r-mail-content-block"><span class="p3r-mail-sender-row"><svg class="p3r-mail-env-icon" width="18" height="14" viewBox="0 0 24 18" fill="currentColor" aria-hidden="true"><path d="M22 0H2C.9 0 0 .9 0 2v14c0 1.1.9 2 2 2h20c1.1 0 2-.9 2-2V2c0-1.1-.9-2-2-2zm0 4.2l-10 6.3L2 4.2V2.5l10 6.3 10-6.3v1.7z"/></svg><span class="p3r-mail-sender-name">Gmail</span></span><span class="p3r-mail-row-line"></span><span class="p3r-mail-msg-text">weslieaustin188@gmail.com</span></span>
+          </a>
+          <a class="p3r-mail-row" href="https://www.linkedin.com/in/weslieaustin" target="_blank" rel="noopener">
+            <span class="p3r-mail-icon-block p3r-mail-linkedin" aria-hidden="true"><b>in</b></span>
+            <span class="p3r-mail-content-block"><span class="p3r-mail-sender-row"><svg class="p3r-mail-env-icon" width="18" height="14" viewBox="0 0 24 18" fill="currentColor" aria-hidden="true"><path d="M22 0H2C.9 0 0 .9 0 2v14c0 1.1.9 2 2 2h20c1.1 0 2-.9 2-2V2c0-1.1-.9-2-2-2zm0 4.2l-10 6.3L2 4.2V2.5l10 6.3 10-6.3v1.7z"/></svg><span class="p3r-mail-sender-name">LinkedIn</span></span><span class="p3r-mail-row-line"></span><span class="p3r-mail-msg-text">linkedin.com/in/weslieaustin</span></span>
+          </a>
+          <a class="p3r-mail-row" href="https://github.com/Weslie188" target="_blank" rel="noopener">
+            <span class="p3r-mail-icon-block p3r-mail-github" aria-hidden="true"><b>&lt;/&gt;</b></span>
+            <span class="p3r-mail-content-block"><span class="p3r-mail-sender-row"><svg class="p3r-mail-env-icon" width="18" height="14" viewBox="0 0 24 18" fill="currentColor" aria-hidden="true"><path d="M22 0H2C.9 0 0 .9 0 2v14c0 1.1.9 2 2 2h20c1.1 0 2-.9 2-2V2c0-1.1-.9-2-2-2zm0 4.2l-10 6.3L2 4.2V2.5l10 6.3 10-6.3v1.7z"/></svg><span class="p3r-mail-sender-name">GitHub</span></span><span class="p3r-mail-row-line"></span><span class="p3r-mail-msg-text">github.com/Weslie188</span></span>
+          </a>
+          <div class="p3r-mail-row p3r-mail-row-empty" aria-hidden="true"><span class="p3r-mail-icon-block p3r-mail-empty-icon"></span><span class="p3r-mail-content-block"><span class="p3r-mail-row-line"></span><span class="p3r-mail-msg-text p3r-mail-empty-text">No Message</span></span></div>
+          <div class="p3r-mail-row p3r-mail-row-empty" aria-hidden="true"><span class="p3r-mail-icon-block p3r-mail-empty-icon"></span><span class="p3r-mail-content-block"><span class="p3r-mail-row-line"></span><span class="p3r-mail-msg-text p3r-mail-empty-text">No Message</span></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="p3r-contact-bottom-hud"><div class="buttons-row"><button data-back class="control-item slink-hud-btn" type="button"><span class="control-key">ESC</span><span class="control-text">Close</span></button></div></div>
+  </div>
+</section>
+
+<noscript><style>#loading-screen{display:none}</style><p style="position:fixed;inset:auto 0 0 0;padding:1rem;background:#001233;z-index:9">Weslie Austin, Data Scientist. Email weslieaustin188@gmail.com, linkedin.com/in/weslieaustin, github.com/Weslie188. This menu needs JavaScript.</p></noscript>
 <script src="script.js"></script>
 </body>
 </html>
