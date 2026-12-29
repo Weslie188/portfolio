@@ -34,6 +34,21 @@ const skills = [
   { tab: 'LANGUAGES', title: 'LANGUAGE PROFICIENCY', rows: [['Bahasa Indonesia', 'Native'], ['English', 'Professional working proficiency']] }
 ];
 
+/* Photos: put the files in assets/foto/ and list them as { src: 'assets/foto/bareksa-1.jpg', caption: 'Product team' }.
+   An entry without photos simply shows its text. */
+const experience = [
+  { place: 'PT Bareksa Marketplace Indonesia', role: 'Data Scientist Intern', date: 'Jun 2026 – Dec 2026', photos: [],
+    points: ['Built a mutual fund propensity model that, in an A/B test, brought 3x as many conversions as RFM targeting.',
+      'Built a product recommendation model on 8.5M transactions that caught 96% of top-up purchases in its top 5.',
+      'Prototyped KYC deepfake detection with liveness checks, a CLIP-based detector, and face-identity consistency.',
+      "Led BARBIE, Marketing's social listening project across five platforms.",
+      "Built Metabase dashboards on BigQuery, cutting the investment team's manual checks by about 40%."] },
+  { place: 'Bluestock Fintech', role: 'Data Analyst Intern, remote', date: 'Jul 2026 – Aug 2026', photos: [],
+    points: ['Analyzed stock market and financial data for an investing platform with 500K+ active users.'] },
+  { place: 'Himpunan Mahasiswa Data Sains', role: 'Research & Development', date: 'Oct 2024 – Aug 2025', photos: [],
+    points: ['Organized 2 data science seminars and worked with lecturers on 3 research projects.'] }
+];
+
 /* ================= SOUND: template files, or a synthesised blip if one is missing ================= */
 const clips = Object.fromEntries([['nav', 'navigation.wav', .6], ['close', 'close-menu.mp3', .75], ['enter', 'menu-utama.mp3', .95]].map(([k, f, vol]) => {
   const a = new Audio('sfx/' + f); a.preload = 'auto'; a.volume = vol; return [k, a];
@@ -163,6 +178,7 @@ function sync() {
   const want = names.find(n => n === location.hash.slice(1)) || null;
   if (want === open) return;
   busy = true;
+  if (viewer.open) viewer.close();
   if (open) {
     const el = $(`#${open}-page`), i = names.indexOf(open);
     menu.classList.remove('covered'); menu.inert = false; home(true);
@@ -201,6 +217,34 @@ cards.forEach((c, i) => c.onclick = c.onfocus = () => pickCard(i));
 const openFiles = () => $('a', cards[card].parentElement)?.click();
 $('#slink-confirm-btn').onclick = openFiles;
 
+/* ================= EXPERIENCE: click an entry to expand it and deal out its photos ================= */
+const fan = $('#fan'), viewer = $('#viewer');
+const shots = (e, most) => e.photos.slice(0, most).map((p, n) => `<button class="shot" type="button" data-n="${n}" style="--n:${n}" aria-label="Enlarge photo: ${p.caption}"><img src="${p.src}" alt="${p.caption}" loading="lazy"><span>${p.caption}</span>${n === most - 1 && e.photos.length > most ? `<b>+${e.photos.length - most}</b>` : ''}</button>`).join('');
+$('.exp').innerHTML = experience.map((e, i) => `<li><button class="exp-head" type="button" aria-expanded="false"><strong>${e.place}</strong><small>${e.role}, ${e.date}</small></button>
+  <div class="exp-body"><div><ul>${e.points.map(p => `<li>${p}</li>`).join('')}</ul><div class="strip" data-entry="${i}">${shots(e, 99)}</div></div></div></li>`).join('');
+const heads = $$('.exp-head');
+let entry = -1, photo = 0;
+function expand(i, quiet) {
+  entry = i;
+  heads.forEach((h, n) => { h.setAttribute('aria-expanded', n === i); h.parentElement.classList.toggle('on', n === i); $('.exp-body', h.parentElement).inert = n !== i; });
+  const e = experience[i];
+  fan.dataset.count = e ? Math.min(e.photos.length, 3) : 0;
+  fan.innerHTML = e ? shots(e, 3) : '';
+  if (!quiet) sfx('nav');
+}
+heads.forEach((h, i) => h.onclick = () => expand(i === entry ? -1 : i));
+function view(n) {
+  const all = experience[entry].photos;
+  photo = mod(n, all.length);
+  $('img', viewer).src = all[photo].src;
+  $('img', viewer).alt = $('p', viewer).textContent = all[photo].caption;
+  viewer.classList.toggle('single', all.length < 2);
+  if (!viewer.open) viewer.showModal();
+  sfx('nav');
+}
+$('#about-page').addEventListener('click', e => { const s = e.target.closest('.shot'); if (s) view(+s.dataset.n); });
+viewer.onclick = e => { const d = e.target.dataset.photo; if (e.target === viewer || d === '0') viewer.close(); else if (d) view(photo + +d); };
+
 /* ================= TABS: skills and about ================= */
 function tabs(page, labels, show) {
   const el = $(`#${page}-page`), nav = $('.p3r-skill-tabs', el);
@@ -224,7 +268,7 @@ const tabbed = {
     $('#skills-panel').innerHTML = `<div class="p3r-skill-group-header"><h3 class="p3r-group-title">${s.title}</h3><div class="p3r-group-line"></div></div>
       <ul class="p3r-skill-rows-list">${s.rows.map(([k, v], n) => `<li class="p3r-stat-row" style="animation-delay:${n * .06}s"><span class="p3r-stat-name-col">${k}</span><span class="p3r-stat-value">${v}</span></li>`).join('')}</ul>`;
   }),
-  about: tabs('about', ['PROFILE', 'EXPERIENCE', 'EDUCATION'], i => about.forEach((c, n) => { c.hidden = n !== i; c.scrollTop = 0; }))
+  about: tabs('about', ['PROFILE', 'EXPERIENCE', 'EDUCATION'], i => { about.forEach((c, n) => { c.hidden = n !== i; c.scrollTop = 0; }); fan.hidden = i !== 1; if (i === 1) expand(-1, true); })
 };
 
 /* ================= CONTACT ================= */
@@ -245,6 +289,7 @@ addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey || !started) return;
   const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
   const dy = { ArrowDown: 1, s: 1, ArrowUp: -1, w: -1 }[k], dx = { ArrowRight: 1, e: 1, ArrowLeft: -1, q: -1 }[k];
+  if (viewer.open) { if (dx) view(photo + dx); return; } // Escape closes the photo by itself
   if (k === 'Escape') { e.preventDefault(); return back(); }
   if (busy) return;
   const step = (els, i, set) => { e.preventDefault(); const n = mod(i + dy, els.length); set(n); (els[n].querySelector('button') || els[n]).focus({ preventScroll: true }); };
@@ -252,6 +297,7 @@ addEventListener('keydown', e => {
     if (!open) return step(items, picked, pick);
     if (open === 'project') return step(cards, card, pickCard);
     if (open === 'contact') return step(mails, mail, pickMail);
+    if (open === 'about' && !$('.exp').hidden) { step(heads, entry < 0 && dy < 0 ? 0 : entry, i => expand(i)); return heads[entry].parentElement.scrollIntoView({ block: 'nearest' }); }
     const box = open === 'about' ? about.find(c => !c.hidden) : $('#skills-panel');
     e.preventDefault();
     return box.scrollBy({ top: dy * 90, behavior: calm ? 'auto' : 'smooth' });
