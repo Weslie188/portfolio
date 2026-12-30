@@ -24,9 +24,10 @@ const projects = [
   { title: 'Ulas.in', sub: 'Restaurant review insights for small businesses', tag: '2025', tools: ['Python', 'IndoBERT', 'LLM'],
     url: 'https://github.com/Weslie188/ulasin-sentiment-analysis',
     text: 'Analyzes restaurant reviews with IndoBERT and an LLM, summarizes what customers like and complain about, and recommends what to fix, so small business owners can improve their service.' },
-  { title: 'Churn Prediction', sub: 'Stacked XGBoost and LightGBM for telecom', tag: '2024', tools: ['Python', 'XGBoost', 'LightGBM', 'CatBoost', 'SMOTE'],
+  { title: 'Churn Prediction', sub: 'Tree-based models and stacking for telecom', tag: 'PUBLISHED IN IJAAS 2026', tools: ['Python', 'XGBoost', 'LightGBM', 'CatBoost', 'SMOTE'],
     url: 'https://github.com/Weslie188/telecom-churn-prediction',
-    text: 'A telecom churn model that stacks XGBoost and LightGBM, with EDA, feature engineering, and SMOTE to handle class imbalance. Reached a ROC-AUC of 0.86 on held-out data.' }
+    paper: 'https://doi.org/10.11591/ijaas.v15.i4.pp1621-1630',
+    text: 'Compares five tree-based models and stacking to predict telecom churn, with feature engineering and SMOTE to handle class imbalance. XGBoost performed best with a ROC-AUC of 0.85.' }
 ];
 
 const skills = [
@@ -40,15 +41,16 @@ const skills = [
    An entry without photos simply shows its text. */
 const experience = [
   { place: 'PT Bareksa Marketplace Indonesia', role: 'Data Scientist Intern', date: 'Jun 2026 – Dec 2026', photos: [],
-    points: ['Built a mutual fund propensity model that, in an A/B test, brought 3x as many conversions as RFM targeting.',
-      'Built a product recommendation model on 8.5M transactions that caught 96% of top-up purchases in its top 5.',
-      'Prototyped KYC deepfake detection with liveness checks, a CLIP-based detector, and face-identity consistency.',
-      "Led BARBIE, Marketing's social listening project across five platforms.",
-      "Built Metabase dashboards on BigQuery, cutting the investment team's manual checks by about 40%."] },
+    points: ['<b>Customer models:</b> mutual fund propensity and product recommendation. In an A/B test, the propensity model brought 3x as many conversions as RFM targeting.',
+      '<b>Risk:</b> a credit scorecard for trading limits and a KYC deepfake detection prototype.',
+      '<b>Social listening:</b> led the Marketing project across X, Instagram, Threads, TikTok, and YouTube. <a target="_blank" rel="noopener" href="https://github.com/Weslie188/social-media-scrapers">Open files</a>',
+      "<b>Dashboards:</b> Metabase on BigQuery, cutting the investment team's manual checks by about 40%."] },
   { place: 'Bluestock Fintech', role: 'Data Analyst Intern, remote', date: 'Jul 2026 – Aug 2026', photos: [],
-    points: ['Analyzed stock market and financial data for an investing platform with 500K+ active users.'] },
+    points: ['Analyzed stock market and financial data for an investing platform with 500K+ active users.',
+      'Shared findings with the team building features for retail investors.'] },
   { place: 'Himpunan Mahasiswa Data Sains', role: 'Research & Development', date: 'Oct 2024 – Aug 2025', photos: [],
-    points: ['Organized 2 data science seminars and worked with lecturers on 3 research projects.'] }
+    points: ['Organized 2 data science seminars with 30+ participants and ran 2 research initiatives.',
+      'Worked with lecturers on 3 research projects, from data collection to the reports.'] }
 ];
 
 /* ================= SOUND: template files, or a synthesised blip if one is missing ================= */
@@ -206,7 +208,7 @@ let card = 0;
 $('#slink-cards-container').innerHTML = projects.map((p, i) => `<li>
   <button class="slink-card" type="button" style="--card-idx:${i};animation-delay:${i * 50 + 90}ms"><span class="card-unified-row"><span class="card-numeral-box"><span class="card-numeral-text">${['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'][i]}</span></span>
   <span class="card-main-body"><span class="card-title-text">${p.title}</span><span class="card-subtitle-text">${p.sub}</span><span class="card-red-accent"></span></span></span></button>
-  <article class="slink-detail"><h3>${p.title}</h3><p class="meta">${p.tag}</p><p>${p.text}</p><ul>${p.tools.map(t => `<li>${t}</li>`).join('')}</ul>${p.url ? `<a target="_blank" rel="noopener" href="${p.url}">Open files</a>` : ''}</article></li>`).join('');
+  <article class="slink-detail"><h3>${p.title}</h3><p class="meta">${p.tag}</p><p>${p.text}</p><ul>${p.tools.map(t => `<li>${t}</li>`).join('')}</ul>${p.url ? `<a target="_blank" rel="noopener" href="${p.url}">Open files</a>` : ''}${p.paper ? ` <a target="_blank" rel="noopener" href="${p.paper}">Read paper</a>` : ''}</article></li>`).join('');
 const cards = $$('.slink-card');
 function pickCard(i, quiet) {
   if (i === card && !quiet) return;

@@ -320,6 +320,7 @@ html:not(.rodin) .option-text { font-stretch: 100%; letter-spacing: -.095em; }
 .slink-detail ul { display: flex; flex-wrap: wrap; gap: .5rem .7rem; margin-top: 1rem; }
 .slink-detail li { padding: .12rem .8rem; background: #0a50c8; color: #fff; font-weight: 600; font-size: .88em; transform: skewX(-14deg); }
 .slink-detail a { display: inline-block; margin-top: 1.1rem; padding: .4rem 1.2rem; background: #e60024; color: #fff; font: 900 italic 1em var(--font-rodin); text-decoration: none; transform: skewX(-14deg); }
+.slink-detail a + a { margin-left: .8rem; }
 .no-link #slink-confirm-btn { display: none; }
 @keyframes detailIn { from { opacity: 0; transform: translateX(28px); } }
 .p3r-photo-box { position: relative; display: grid; place-items: center; background: #0a6fe0; }
@@ -351,6 +352,9 @@ html:not(.rodin) .option-text { font-stretch: 100%; letter-spacing: -.095em; }
 .on > .exp-body { grid-template-rows: 1fr; }
 .exp-body > div { overflow: hidden; }
 .exp-body ul { padding: 0 6px 14px 18px; }
+.exp-body li b { color: #fff; }
+.exp-body a { color: #7de6fd; font-weight: 700; white-space: nowrap; }
+.exp-body a:focus-visible { outline: 2px solid #7de6fd; outline-offset: 3px; }
 .strip { display: none; }
 .fan { --left: calc(5vw + min(720px, 56vw) + 3vw); position: absolute; z-index: 12; left: var(--left); right: 3vw; top: 13vh; bottom: 6.5rem; pointer-events: none; }
 .fan[hidden] { display: none; }
