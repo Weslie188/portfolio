@@ -13,18 +13,20 @@ const options = [
 
 const projects = [
   { title: 'Hate Speech Detection', sub: 'Hybrid IndoBERT-GAT, undergraduate thesis', tag: 'THESIS 2026', tools: ['Python', 'IndoBERT', 'GAT', 'FastAPI'],
+    url: 'https://github.com/Weslie188/hate-speech-indobert-gat',
     text: 'A hybrid IndoBERT-GAT model (macro-F1 0.79) and a FastAPI web app that analyzes whole X conversations and streams live progress to the browser. Paper accepted in INTI Nusa Mandiri Journal (Sinta 3).' },
   { title: 'Choir Voice Classification', sub: 'Soprano, alto, tenor, or bass from audio', tag: '2026', tools: ['Python', 'TensorFlow', 'MFCC'],
+    url: 'https://github.com/Weslie188/satb-voice-classification',
     text: 'Classifies singers as soprano, alto, tenor, or bass from 157 recordings, using audio cleaning, segmentation, MFCC features, and a CRNN with attention.' },
-  // Private link. Set Drive sharing to "Anyone with the link", then add: url: 'https://docs.google.com/document/d/1OOIn3W6yFFleydEc5wyg65gF7HyyCaWLZmSVzhIr3q4/preview'
   { title: 'Air Pollution Forecasting', sub: 'Jakarta air quality index, Arkavidia ITB', tag: 'ARKAVIDIA ITB 2026', tools: ['Python', 'TensorFlow', 'LSTM'],
+    url: 'https://github.com/Weslie188/jakarta-air-quality-forecasting',
     text: "An LSTM model that forecasts Jakarta's air quality index (ISPU) from air quality, weather, and environmental time-series data, to support early pollution warnings." },
-  // Private link. Set Drive sharing to "Anyone with the link", then add: url: 'https://drive.google.com/drive/folders/1U9LVBCXPBzlvEtl9Bn8YKbm-mHlmOTTb'
-  { title: 'Ulas.in', sub: 'Restaurant review insights for small businesses', tag: '2025', tools: ['Python', 'IndoBERT', 'Grok LLM'],
-    text: 'Analyzes restaurant reviews with IndoBERT and Grok LLM, summarizes what customers like and complain about, and recommends what to fix, so small business owners can improve their service.' },
+  { title: 'Ulas.in', sub: 'Restaurant review insights for small businesses', tag: '2025', tools: ['Python', 'IndoBERT', 'LLM'],
+    url: 'https://github.com/Weslie188/ulasin-sentiment-analysis',
+    text: 'Analyzes restaurant reviews with IndoBERT and an LLM, summarizes what customers like and complain about, and recommends what to fix, so small business owners can improve their service.' },
   { title: 'Churn Prediction', sub: 'Stacked XGBoost and LightGBM for telecom', tag: '2024', tools: ['Python', 'XGBoost', 'LightGBM', 'CatBoost', 'SMOTE'],
-    url: 'https://drive.google.com/drive/folders/1wZHGMQEtQH_ztqvxiEUSeblt1jlnubVe',
-    text: 'A telecom churn model that stacks XGBoost and LightGBM, with EDA, feature engineering, and SMOTE to handle class imbalance. Reached a ROC-AUC above 0.94.' }
+    url: 'https://github.com/Weslie188/telecom-churn-prediction',
+    text: 'A telecom churn model that stacks XGBoost and LightGBM, with EDA, feature engineering, and SMOTE to handle class imbalance. Reached a ROC-AUC of 0.86 on held-out data.' }
 ];
 
 const skills = [
