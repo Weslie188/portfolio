@@ -70,14 +70,26 @@ h3 { font-size: clamp(1.45rem, 2.1vw, 1.95rem); }
 .tools { margin-top: 12px; font-weight: 600; }
 
 /* experience */
-.points { display: grid; gap: 14px 56px; align-content: start; margin-top: 18px; }
-.points.two { grid-template-columns: 1fr 1fr; }
-.points li { position: relative; padding-left: 22px; }
-.points li::before { content: ""; position: absolute; left: 0; top: .5em; width: 9px; height: 11px; background: var(--cyan); clip-path: polygon(0 0, 100% 50%, 0 100%); }
-.points a { color: #7de6fd; font-weight: 600; white-space: nowrap; }
-.points a:hover { color: #fff; }
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 52px; padding-top: 34px; border-top: 3px solid var(--cyan); }
+.job { display: grid; grid-template: "head list" auto "photos list" 1fr / 340px minmax(0, 1fr); column-gap: 56px; padding: 38px 44px 42px; background: #fff; color: var(--ink); }
+.job + .job { margin-top: 24px; }
+.job header { grid-area: head; }
+.navy .job h3 { color: var(--navy); }
+.role-line { margin-top: 10px; font-weight: 600; font-size: 18px; line-height: 1.45; }
+.date { width: fit-content; margin: 14px 0 0 4px; padding: 3px 16px; background: var(--blue); color: #fff; font-weight: 600; font-size: 16px; white-space: nowrap; transform: skewX(-12deg); }
+.job ul { grid-area: list; display: grid; gap: 18px; align-content: start; max-width: 62ch; font-size: 18px; }
+.job li + li { padding-top: 18px; border-top: 1px solid #c3d3e8; }
+.job li strong { display: block; margin-bottom: 2px; color: #1a3fc4; font-size: 19px; }
+.job li b { font-weight: 700; }
+.job li a { color: #c4001f; font-weight: 700; white-space: nowrap; }
 
+/* photos of a job: the first one large, the others in pairs below it */
+.photos { grid-area: photos; margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-content: start; }
+.photos button { position: relative; padding: 0; border: 0; aspect-ratio: 4/3; background: #dbe5f2; font: inherit; cursor: zoom-in; overflow: hidden; }
+.photos button:first-child, .photos button:last-child:nth-child(even) { grid-column: 1 / -1; }
+.photos img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .25s; }
+.photos button:hover img { scale: 1.04; }
+.photos span { position: absolute; left: 0; bottom: 0; max-width: 100%; padding: 3px 12px; background: var(--navy); color: #fff; font-weight: 600; font-size: 16px; line-height: 1.5; text-align: left; }
+.photos button:not(:first-child, :last-child:nth-child(even)) span { display: none; }
 
 /* skills */
 .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 44px 64px; }
@@ -95,7 +107,13 @@ h3 { font-size: clamp(1.45rem, 2.1vw, 1.95rem); }
 .contact a:hover { background: #fff; color: var(--navy); padding-left: 20px; }
 .contact a:hover span { color: var(--red); }
 
-@media (max-width: 1100px) { .project { grid-template-columns: 200px 1fr; } }
+#viewer { margin: auto; border: 0; background: none; max-width: none; max-height: none; overflow: visible; }
+#viewer::backdrop { background: #020a1ee6; }
+#viewer img { display: block; max-width: 90vw; max-height: 78vh; border: 8px solid #fff; background: #fff; }
+#viewer p { margin-top: 16px; color: #fff; font-weight: 600; font-size: 18px; }
+#viewer button { position: fixed; top: 20px; right: 20px; width: 48px; height: 48px; border: 2px solid #fff; border-radius: 50%; background: var(--navy); color: #fff; font-size: 1.1rem; cursor: pointer; }
+
+@media (max-width: 1100px) { .project { grid-template-columns: 200px 1fr; } .job { grid-template-columns: 280px minmax(0, 1fr); column-gap: 40px; padding: 32px; } }
 @media (max-width: 760px) {
   .hero { display: flex; flex-direction: column; align-items: stretch; min-height: 100svh; padding: 0 0 62px; background: #0a18b8; }
   .hero video { position: static; flex: 1 1 0; min-height: 22svh; height: 0; object-position: 0 70%; mask-image: linear-gradient(#000 60%, transparent); }
@@ -109,11 +127,13 @@ h3 { font-size: clamp(1.45rem, 2.1vw, 1.95rem); }
   section { padding: 44px 6vw 60px; }
   .banner { margin: 0 0 32px -6vw; }
   .banner h2 { padding: 13px 70px 11px 6vw; }
-  .project, .pair, .points.two, .skills, .schools { grid-template-columns: 1fr; gap: 14px; }
+  .project, .skills, .schools { grid-template-columns: 1fr; gap: 14px; }
   .project { padding: 28px 0; }
   .figure { display: flex; align-items: baseline; gap: 12px; }
   .figure b { margin: 0; }
-  .pair, .skills, .schools { gap: 34px; }
+  .skills, .schools { gap: 34px; }
+  .job { grid-template: "head" "list" "photos" / minmax(0, 1fr); margin: 0 -2.5vw; padding: 26px 5vw 30px; }
+  .job ul { margin-top: 22px; font-size: 17px; }
   .skills dl { grid-template-columns: 118px 1fr; }
   .contact a { grid-template-columns: 1fr; gap: 2px; }
 }

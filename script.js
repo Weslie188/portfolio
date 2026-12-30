@@ -1,4 +1,4 @@
-// The page works without this file. It only adds: the current-section mark, menu sounds, pausing the video, and the glide out of the first screen.
+// The page works without this file. It only adds: the current-section mark, menu sounds, photo enlarging, pausing the video, and the glide out of the first screen.
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
 // mark the section being read in the bar
@@ -16,6 +16,17 @@ mark();
 const video = $('.hero video'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (calm) { video.autoplay = false; video.pause(); }
 else new IntersectionObserver(([e]) => e.isIntersecting ? video.play().catch(() => {}) : video.pause()).observe(video);
+
+// click a photo to enlarge it; Escape, the button, or a click outside closes it
+const viewer = $('#viewer');
+$$('.photos button').forEach(b => b.onclick = () => {
+  const photo = $('img', b), big = $('img', viewer);
+  big.src = photo.src;
+  big.alt = photo.alt;
+  $('p', viewer).textContent = $('span', b)?.textContent || '';
+  viewer.showModal();
+});
+viewer.onclick = e => { if (e.target !== $('img', viewer)) viewer.close(); };
 
 // menu sounds. Browsers keep a page silent until the visitor's first click, tap, or key press.
 const clips = Object.fromEntries([['nav', 'navigation.wav', .6], ['close', 'close-menu.mp3', .75], ['enter', 'menu-utama.mp3', .95]].map(([name, file, volume]) => {
@@ -44,7 +55,7 @@ $$('a').forEach(a => a.addEventListener('click', () => {
 // It waits until the whole hero has been in view, so small phones never lose the last menu items.
 const hero = $('.hero');
 let gliding = false;
-const ready = () => !calm && (visualViewport?.scale ?? 1) === 1 && scrollY < hero.offsetHeight - 4 && hero.getBoundingClientRect().bottom <= innerHeight + 10;
+const ready = () => !calm && !viewer.open && (visualViewport?.scale ?? 1) === 1 && scrollY < hero.offsetHeight - 4 && hero.getBoundingClientRect().bottom <= innerHeight + 10;
 
 function glide() {
   if (gliding) return;
